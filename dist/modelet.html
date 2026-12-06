@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#02323f" />
+    <meta name="description" content="Modelet e vinçave EBC Tech sipas tipit dhe kapacitetit." />
+    <title>Modelet e vinçave - EBC Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="models-page">
+    <a class="skip-link" href="#modelet">Kalo te modelet</a>
+
+    <header class="site-header is-scrolled" data-models-header>
+      <a class="brand" href="index.html#kreu" aria-label="EBC Tech - Kreu">
+        <img src="assets/brand-mark-white.png" alt="" />
+        <span class="brand__type"><b>EBC</b> Tech</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigimi kryesor">
+        <a href="index.html#vincat">Vinça</a>
+        <a href="index.html#sherbimet">Shërbime</a>
+        <a href="index.html#projektet">Projektet</a>
+        <a href="index.html#rreth-nesh">Rreth nesh</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="header-cta" href="index.html#kerko-oferte">Kërko ofertë</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="models-mobile-menu">
+        <span class="sr-only">Hap menunë</span><i></i><i></i>
+      </button>
+    </header>
+
+    <aside class="mobile-menu" id="models-mobile-menu" aria-hidden="true">
+      <nav aria-label="Navigimi për celular">
+        <a href="index.html#kreu"><span>01</span>Kreu</a>
+        <a href="index.html#vincat"><span>02</span>Vinça</a>
+        <a href="index.html#sherbimet"><span>03</span>Shërbime</a>
+        <a href="index.html#projektet"><span>04</span>Projektet</a>
+        <a href="index.html#kontakt"><span>05</span>Kontakt</a>
+      </nav>
+    </aside>
+
+    <main id="modelet">
+      <section class="models-hero">
+        <div class="models-hero__grid" aria-hidden="true"></div>
+        <img class="models-hero__mark" src="assets/brand-mark-white.png" alt="" aria-hidden="true" />
+        <div class="shell models-hero__content">
+          <a class="models-back" href="index.html#vincat">Kthehu te tipet e vinçave</a>
+          <p class="eyebrow"><span></span><b data-models-eyebrow>Katalogu teknik</b></p>
+          <h1 data-models-title>Modelet e vinçave</h1>
+          <div class="models-hero__details">
+            <p data-models-description></p>
+            <p><b>Më të përshtatshëm për:</b> <span data-models-best></span></p>
+          </div>
+          <div class="models-state"><span data-models-state>Modele të reja</span><i></i><span>Çmimi sipas kërkesës</span></div>
+        </div>
+      </section>
+
+      <section class="models-list section" id="lista-modeleve">
+        <div class="shell">
+          <div class="models-list__top">
+            <div class="section-marker"><span>01</span><i></i><b>Modelet</b></div>
+            <p><strong data-models-count>0</strong> konfigurime të listuara</p>
+          </div>
+          <div class="model-grid" data-model-grid></div>
+        </div>
+      </section>
+
+      <section class="models-cta">
+        <div class="shell models-cta__layout">
+          <div>
+            <p class="eyebrow"><span></span>Modeli i duhur</p>
+            <h2>Nuk e gjeni konfigurimin që kërkoni?</h2>
+          </div>
+          <div>
+            <p>Na dërgoni kapacitetin, lartësinë dhe gjatësinë e krahut. Do të shqyrtojmë kërkesën tuaj.</p>
+            <a class="button button--orange" href="index.html#kerko-oferte">Kërko ofertë</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer models-footer">
+      <div class="shell footer__bottom">
+        <span>© <span data-year></span> EBC Tech SH.P.K.</span>
+        <a href="index.html">Kthehu në faqen kryesore</a>
+      </div>
+    </footer>
+    <script src="models.js" defer></script>
+  </body>
+</html>

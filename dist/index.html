@@ -198,58 +198,73 @@
         <div class="shell">
           <div class="section-marker reveal"><span>03</span><i></i><b>Vinçat</b></div>
           <div class="catalogue__heading">
-            <h2 class="section-title reveal-words">Katalogu i vinçave.</h2>
+            <h2 class="section-title reveal-words">Tre tipe. Një standard.</h2>
             <p class="reveal">
-              Inventari real do të publikohet sapo të vendosen fotografitë dhe specifikimet e
-              verifikuara. Tre modelet më poshtë janë shembuj demonstrues, jo inventar aktual.
+              Zgjidhni tipin e vinçit dhe gjendjen që kërkoni. Modelet dhe specifikimet paraqiten
+              në faqen e dedikuar për secilën kategori.
             </p>
           </div>
 
-          <div class="filters reveal" aria-label="Filtro katalogun">
-            <label>
-              <span>Gjendja</span>
-              <select data-filter="condition">
-                <option value="all">Të gjitha</option>
-                <option value="new">Të rinj</option>
-                <option value="used">Të përdorur</option>
-              </select>
-            </label>
-            <label>
-              <span>Lloji</span>
-              <select data-filter="type">
-                <option value="all">Të gjitha llojet</option>
-                <option value="flat-top">Flat-top</option>
-                <option value="hammerhead">Hammerhead</option>
-                <option value="luffing">Luffing-jib</option>
-              </select>
-            </label>
-            <label>
-              <span>Viti</span>
-              <select data-filter="year">
-                <option value="all">Çdo vit</option>
-                <option value="2020+">2020 e sipër</option>
-                <option value="2015+">2015 e sipër</option>
-              </select>
-            </label>
-            <button type="button" data-reset-filters>Pastro filtrat</button>
+          <div class="condition-filter reveal" aria-label="Zgjidhni gjendjen e vinçit">
+            <span class="condition-filter__label">Gjendja</span>
+            <div class="condition-switch" role="group" aria-label="Vinç i ri ose i përdorur">
+              <button type="button" data-condition-value="new" aria-pressed="true">Vinça të rinj</button>
+              <button type="button" data-condition-value="used" aria-pressed="false">Vinça të përdorur</button>
+            </div>
           </div>
 
-          <div class="catalogue__empty reveal" data-catalogue-empty>
-            <div class="catalogue__image image-reveal">
-              <img src="assets/images/ebc-catalogue-crane.png" alt="Imazh ilustrues i një vinçi kullë" loading="lazy" />
-              <span>Imazh ilustrues</span>
-            </div>
-            <div class="catalogue__empty-copy">
-              <p class="eyebrow"><span></span>Inventari po përditësohet</p>
-              <h3>Po kërkoni një model të caktuar?</h3>
-              <p>
-                Na dërgoni markën, modelin ose parametrat teknikë. Do t’ju kontaktojmë për
-                mundësitë e disponueshme dhe çmimin sipas kërkesës.
-              </p>
-              <button class="button button--dark" type="button" data-open-quote="Kërkesë për vinç">Dërgo kërkesën</button>
-            </div>
+          <div class="crane-types-grid">
+            <article class="crane-type-card reveal">
+              <div class="crane-type-card__media image-reveal">
+                <img src="assets/images/crane-sample-tc-80-12.png" alt="Vinç kullë me rrotullim të sipërm në kantier" loading="lazy" />
+                <span>01</span>
+              </div>
+              <div class="crane-type-card__content">
+                <p class="crane-type-card__eyebrow">Vinç kullë</p>
+                <h3>Vinça kullë</h3>
+                <p>Kulla mbetet e palëvizshme, ndërsa pjesa e sipërme rrotullohet dhe ngarkesa lëviz përgjatë krahut horizontal.</p>
+                <p class="crane-type-card__best"><b>Më të përshtatshëm për:</b> kantierë të mëdhenj, pallate dhe ndërtime shumëkatëshe.</p>
+                <div class="crane-type-card__footer">
+                  <span data-condition-status>Modele të reja</span>
+                  <a class="button button--dark" data-model-link="kulle" href="modelet.html?tipi=kulle&amp;gjendja=new">Shiko modelet</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="crane-type-card reveal">
+              <div class="crane-type-card__media image-reveal">
+                <img src="assets/images/crane-self-erecting-site.png" alt="Vinç vetëmontues në një kantier banimi" loading="lazy" />
+                <span>02</span>
+              </div>
+              <div class="crane-type-card__content">
+                <p class="crane-type-card__eyebrow">Montim i shpejtë</p>
+                <h3>Vinça vetëmontues</h3>
+                <p>Shpalosen dhe montohen me sistem të integruar mekanik ose hidraulik, zakonisht pa nevojën e një vinçi ndihmës.</p>
+                <p class="crane-type-card__best"><b>Më të përshtatshëm për:</b> projekte më të vogla, hapësira kompakte dhe instalim të shpejtë.</p>
+                <div class="crane-type-card__footer">
+                  <span data-condition-status>Modele të reja</span>
+                  <a class="button button--dark" data-model-link="vetemontues" href="modelet.html?tipi=vetemontues&amp;gjendja=new">Shiko modelet</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="crane-type-card reveal">
+              <div class="crane-type-card__media image-reveal">
+                <img src="assets/images/crane-sample-lj-60-16.png" alt="Vinç me krah të pjerrësueshëm në kantier urban" loading="lazy" />
+                <span>03</span>
+              </div>
+              <div class="crane-type-card__content">
+                <p class="crane-type-card__eyebrow">Luffing-jib</p>
+                <h3>Vinça me krah të pjerrët</h3>
+                <p>Krahu ngrihet dhe ulet për të ndryshuar rrezen horizontale dhe për të punuar me saktësi në hapësira të kufizuara.</p>
+                <p class="crane-type-card__best"><b>Më të përshtatshëm për:</b> ndërtime të larta, kantierë të ngushtë dhe zona me disa vinça pranë.</p>
+                <div class="crane-type-card__footer">
+                  <span data-condition-status>Modele të reja</span>
+                  <a class="button button--dark" data-model-link="luffing" href="modelet.html?tipi=luffing&amp;gjendja=new">Shiko modelet</a>
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="catalogue__grid" data-catalogue-grid aria-live="polite"></div>
         </div>
       </section>
 
