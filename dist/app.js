@@ -108,7 +108,7 @@ const catalogue = [
     capacity: '12 t',
     height: '60 m',
     jib: '80 m',
-    image: 'assets/images/ebc-catalogue-crane.png',
+    image: 'assets/images/crane-sample-tc-80-12.png',
   },
   {
     brand: 'EBC Sample',
@@ -120,7 +120,7 @@ const catalogue = [
     capacity: '10 t',
     height: '55 m',
     jib: '70 m',
-    image: 'assets/images/ebc-catalogue-crane.png',
+    image: 'assets/images/crane-sample-ft-70-10.png',
   },
   {
     brand: 'EBC Sample',
@@ -132,7 +132,7 @@ const catalogue = [
     capacity: '16 t',
     height: '50 m',
     jib: '60 m',
-    image: 'assets/images/ebc-catalogue-crane.png',
+    image: 'assets/images/crane-sample-lj-60-16.png',
   },
 ];
 const filterElements = [...document.querySelectorAll('[data-filter]')];
