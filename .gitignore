@@ -1,0 +1,4 @@
+qa-*.png
+.site-source/
+.DS_Store
+Thumbs.db
