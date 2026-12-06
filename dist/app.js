@@ -1,5 +1,4 @@
 const body = document.body;
-history.scrollRestoration = 'manual';
 if (!window.location.hash) window.scrollTo(0, 0);
 const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('.menu-toggle');
@@ -98,7 +97,44 @@ document.querySelectorAll('[data-mail-form]').forEach((form) => {
   });
 });
 
-const catalogue = [];
+const catalogue = [
+  {
+    brand: 'EBC Sample',
+    model: 'TC 80-12',
+    condition: 'new',
+    type: 'hammerhead',
+    typeLabel: 'Hammerhead',
+    year: 2025,
+    capacity: '12 t',
+    height: '60 m',
+    jib: '80 m',
+    image: 'assets/images/ebc-catalogue-crane.png',
+  },
+  {
+    brand: 'EBC Sample',
+    model: 'FT 70-10',
+    condition: 'used',
+    type: 'flat-top',
+    typeLabel: 'Flat-top',
+    year: 2021,
+    capacity: '10 t',
+    height: '55 m',
+    jib: '70 m',
+    image: 'assets/images/ebc-catalogue-crane.png',
+  },
+  {
+    brand: 'EBC Sample',
+    model: 'LJ 60-16',
+    condition: 'used',
+    type: 'luffing',
+    typeLabel: 'Luffing-jib',
+    year: 2019,
+    capacity: '16 t',
+    height: '50 m',
+    jib: '60 m',
+    image: 'assets/images/ebc-catalogue-crane.png',
+  },
+];
 const filterElements = [...document.querySelectorAll('[data-filter]')];
 const catalogueGrid = document.querySelector('[data-catalogue-grid]');
 const catalogueEmpty = document.querySelector('[data-catalogue-empty]');
@@ -112,12 +148,25 @@ function renderCatalogue() {
     return conditionMatches && typeMatches && yearMatches;
   });
 
-  catalogueGrid.innerHTML = filtered.map((item) => `
-    <article class="catalogue-card">
-      <img src="${item.image}" alt="${item.brand} ${item.model}" />
-      <p>${item.condition === 'new' ? 'I ri' : 'I përdorur'} · ${item.year}</p>
-      <h3>${item.brand} ${item.model}</h3>
-      <strong>Çmimi sipas kërkesës</strong>
+  catalogueGrid.innerHTML = filtered.map((item, index) => `
+    <article class="catalogue-card" style="--card-index: ${index}">
+      <div class="catalogue-card__media">
+        <img src="${item.image}" alt="Model demonstrues ${item.model}" loading="lazy" />
+        <span>Model demonstrues</span>
+      </div>
+      <div class="catalogue-card__body">
+        <p class="catalogue-card__meta">${item.condition === 'new' ? 'I ri' : 'I përdorur'} · ${item.year} · ${item.typeLabel}</p>
+        <h3>${item.brand} ${item.model}</h3>
+        <ul class="catalogue-card__specs">
+          <li><span>Kapaciteti</span><strong>${item.capacity}</strong></li>
+          <li><span>Lartësia</span><strong>${item.height}</strong></li>
+          <li><span>Krahu</span><strong>${item.jib}</strong></li>
+        </ul>
+        <div class="catalogue-card__footer">
+          <strong>Çmimi sipas kërkesës</strong>
+          <button class="catalogue-card__action" type="button" data-sample-quote="${item.brand} ${item.model}">Kërko ofertë</button>
+        </div>
+      </div>
     </article>
   `).join('');
   catalogueEmpty.hidden = filtered.length > 0;
@@ -129,3 +178,10 @@ document.querySelector('[data-reset-filters]').addEventListener('click', () => {
   renderCatalogue();
 });
 renderCatalogue();
+
+catalogueGrid.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-sample-quote]');
+  if (!button) return;
+  quoteContext.value = `Model demonstrues: ${button.dataset.sampleQuote}`;
+  modal.showModal();
+});
