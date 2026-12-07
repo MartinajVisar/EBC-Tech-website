@@ -15,7 +15,7 @@ npx serve dist
 - The brand mark was extracted from the supplied business-card PDF.
 - Catalogue inventory is intentionally empty until verified crane data is supplied.
 - Project images are explicitly labelled as illustrative.
-- Inquiry forms open a prefilled email to `bruno.ebctech@gmail.com`; a transactional form endpoint can replace this when credentials are available.
+- Inquiry forms open a prefilled email to `info@ebc-tech.al`; a transactional form endpoint can replace this when credentials are available.
 - A secure admin dashboard requires server-side identity, durable storage, and an agreed user model. It is not represented by an insecure browser-only mockup.
 
 ## Generated imagery

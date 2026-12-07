@@ -91,7 +91,7 @@ document.querySelectorAll('[data-mail-form]').forEach((form) => {
       if (String(value).trim()) lines.push(`${key.charAt(0).toUpperCase() + key.slice(1)}: ${String(value).trim()}`);
     }
     const subject = form.dataset.formType || 'Kërkesë nga faqja';
-    const url = `mailto:bruno.ebctech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    const url = `mailto:info@ebc-tech.al?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
     form.querySelector('.form-status').textContent = 'Po hapet aplikacioni juaj i emailit…';
     window.location.href = url;
   });
