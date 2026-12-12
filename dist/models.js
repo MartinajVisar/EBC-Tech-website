@@ -5,6 +5,7 @@ const craneFamilies = {
     description: 'Kulla mbetet e palëvizshme, ndërsa pjesa e sipërme rrotullohet dhe ngarkesa lëviz përgjatë krahut horizontal.',
     best: 'kantierë të mëdhenj, pallate dhe ndërtime shumëkatëshe.',
     illustration: 'tower',
+    image: 'crane-sample-tc-80-12.png',
     models: [
       ['RGT 35-11', '2,0 T'], ['RGT 40-14', '2,0 T | 4,0 T'], ['RGT 46-12', '2,5 T | 4,0 T | 5,5 T'],
       ['RGT 52-6.13', '3,0 T | 6,0 T'], ['RGT 55-6.14', '3,0 T | 6,0 T'], ['RGT 60-8.15', '4,0 T | 8,0 T'],
@@ -19,6 +20,7 @@ const craneFamilies = {
     description: 'Shpalosen dhe montohen me sistem të integruar mekanik ose hidraulik, zakonisht pa nevojën e një vinçi ndihmës.',
     best: 'projekte më të vogla, hapësira kompakte dhe instalim të shpejtë.',
     illustration: 'self',
+    image: 'crane-self-erecting-site.png',
     models: [
       ['HTG 321', 'Specifikime sipas kërkesës'], ['HTG 323', 'Specifikime sipas kërkesës'], ['HTG 352', 'Specifikime sipas kërkesës'],
       ['HTG 420', 'Specifikime sipas kërkesës'], ['HTG 422', 'Specifikime sipas kërkesës'], ['TG 302', 'Specifikime sipas kërkesës'],
@@ -34,6 +36,7 @@ const craneFamilies = {
     description: 'Krahu ngrihet dhe ulet për të ndryshuar rrezen horizontale dhe për të punuar me saktësi në hapësira të kufizuara.',
     best: 'ndërtime të larta, kantierë të ngushtë dhe zona me disa vinça pranë.',
     illustration: 'luffing',
+    image: 'crane-sample-lj-60-16.png',
     models: [
       ['L160-50', 'Specifikime sipas kërkesës'], ['LC20-10', 'Specifikime sipas kërkesës'], ['LHC35-10', '2,0 T'],
       ['LHC20-15', '2,2 T'], ['LHC45-21', '8,0 T'], ['LHC50-26', '10 T'], ['LHC40-30SL', '6,0 T'], ['LHC40-16SL', '4,0 T'],
@@ -81,12 +84,21 @@ const condition = params.get('gjendja') === 'used' ? 'used' : 'new';
 const family = craneFamilies[typeKey];
 const whatsappNumber = '355682891479';
 const conditionLabel = condition === 'used' ? 'i përdorur' : 'i ri';
+const canonicalUrl = `https://ebc-tech.al/modelet.html?tipi=${typeKey}`;
+const seoTitle = `${family.title} - EBC Tech`;
+const seoDescription = `${family.title} nga EBC Tech. Shikoni modelet, kapacitetet dhe kërkoni informacion për vinçat e disponueshëm.`;
+const seoImage = `https://ebc-tech.al/assets/images/${family.image}`;
 
 function whatsappLink(message) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-document.title = `${family.title} - EBC Tech`;
+document.title = seoTitle;
+document.querySelector('[data-seo-canonical]').href = canonicalUrl;
+document.querySelectorAll('[data-seo-title]').forEach((element) => element.setAttribute('content', seoTitle));
+document.querySelectorAll('[data-seo-description]').forEach((element) => element.setAttribute('content', seoDescription));
+document.querySelectorAll('[data-seo-url]').forEach((element) => element.setAttribute('content', canonicalUrl));
+document.querySelectorAll('[data-seo-image]').forEach((element) => element.setAttribute('content', seoImage));
 document.querySelector('[data-models-eyebrow]').textContent = family.eyebrow;
 document.querySelector('[data-models-title]').textContent = family.title;
 document.querySelector('[data-models-description]').textContent = family.description;
