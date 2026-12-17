@@ -5,7 +5,7 @@ const craneFamilies = {
     description: 'Kulla mbetet e palëvizshme, ndërsa pjesa e sipërme rrotullohet dhe ngarkesa lëviz përgjatë krahut horizontal.',
     best: 'kantierë të mëdhenj, pallate dhe ndërtime shumëkatëshe.',
     illustration: 'tower',
-    image: 'crane-sample-tc-80-12.png',
+    image: 'vinc-kulle-tower-crane.jpg',
     models: [
       ['RGT 35-11', '2,0 T'], ['RGT 40-14', '2,0 T | 4,0 T'], ['RGT 46-12', '2,5 T | 4,0 T | 5,5 T'],
       ['RGT 52-6.13', '3,0 T | 6,0 T'], ['RGT 55-6.14', '3,0 T | 6,0 T'], ['RGT 60-8.15', '4,0 T | 8,0 T'],
@@ -36,7 +36,7 @@ const craneFamilies = {
     description: 'Krahu ngrihet dhe ulet për të ndryshuar rrezen horizontale dhe për të punuar me saktësi në hapësira të kufizuara.',
     best: 'ndërtime të larta, kantierë të ngushtë dhe zona me disa vinça pranë.',
     illustration: 'luffing',
-    image: 'crane-sample-lj-60-16.png',
+    image: 'vinc-me-krah-te-pjerret-luffing-jib-crane.jpg',
     models: [
       ['L160-50', 'Specifikime sipas kërkesës'], ['LC20-10', 'Specifikime sipas kërkesës'], ['LHC35-10', '2,0 T'],
       ['LHC20-15', '2,2 T'], ['LHC45-21', '8,0 T'], ['LHC50-26', '10 T'], ['LHC40-30SL', '6,0 T'], ['LHC40-16SL', '4,0 T'],
