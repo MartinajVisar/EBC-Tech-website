@@ -1,5 +1,15 @@
 const body = document.body;
+const english = document.documentElement.lang === 'en';
 if (!window.location.hash) window.scrollTo(0, 0);
+
+const otherLanguage = document.querySelector('.language-selector a:not([aria-current])');
+function syncLanguageLink() {
+  const destination = new URL(otherLanguage.href);
+  destination.hash = window.location.hash;
+  otherLanguage.href = destination.href;
+}
+syncLanguageLink();
+window.addEventListener('hashchange', syncLanguageLink);
 const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
@@ -90,9 +100,9 @@ document.querySelectorAll('[data-mail-form]').forEach((form) => {
     for (const [key, value] of data.entries()) {
       if (String(value).trim()) lines.push(`${key.charAt(0).toUpperCase() + key.slice(1)}: ${String(value).trim()}`);
     }
-    const subject = form.dataset.formType || 'Kërkesë nga faqja';
+    const subject = form.dataset.formType || (english ? 'Website enquiry' : 'Kërkesë nga faqja');
     const url = `mailto:info@ebc-tech.al?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    form.querySelector('.form-status').textContent = 'Po hapet aplikacioni juaj i emailit…';
+    form.querySelector('.form-status').textContent = english ? 'Opening your email app…' : 'Po hapet aplikacioni juaj i emailit…';
     window.location.href = url;
   });
 });
@@ -106,10 +116,14 @@ function setCatalogueCondition(condition) {
     button.setAttribute('aria-pressed', String(button.dataset.conditionValue === condition));
   });
   conditionStatuses.forEach((status) => {
-    status.textContent = condition === 'used' ? 'Modele të përdorura' : 'Modele të reja';
+    status.textContent = english
+      ? (condition === 'used' ? 'Used models' : 'New models')
+      : (condition === 'used' ? 'Modele të përdorura' : 'Modele të reja');
   });
   modelLinks.forEach((link) => {
-    link.href = `modelet.html?tipi=${link.dataset.modelLink}&gjendja=${condition}`;
+    const params = new URLSearchParams({ tipi: link.dataset.modelLink, gjendja: condition });
+    if (english) params.set('lang', 'en');
+    link.href = `modelet.html?${params}`;
   });
 }
 

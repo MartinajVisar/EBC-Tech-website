@@ -52,7 +52,7 @@ function craneDrawing(type, index) {
     <path d="M28 153H292" stroke="currentColor" stroke-opacity=".18"/>
   `;
   if (type === 'self') {
-    return `<svg viewBox="0 0 320 180" role="img" aria-label="Ilustrim i vinçit vetëmontues">${common}
+    return `<svg viewBox="0 0 320 180" aria-hidden="true">${common}
       <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M62 148H135M74 148V132H124V148M82 132L116 132M89 132V67M111 132V67M89 70H111L101 49Z"/>
         <path d="M100 52L274 66M102 64L274 66M100 52L142 64L182 58L224 65L263 60"/>
@@ -61,7 +61,7 @@ function craneDrawing(type, index) {
     </svg>`;
   }
   if (type === 'luffing') {
-    return `<svg viewBox="0 0 320 180" role="img" aria-label="Ilustrim i vinçit luffing">${common}
+    return `<svg viewBox="0 0 320 180" aria-hidden="true">${common}
       <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M106 153V60M130 153V60M106 75L130 94M130 75L106 94M106 112L130 131M130 112L106 131"/>
         <path d="M118 61L247 20M118 73L247 20M129 61L170 53L201 35L235 31"/>
@@ -69,7 +69,7 @@ function craneDrawing(type, index) {
       </g><path d="M94 153H142" stroke="currentColor" stroke-width="8"/><circle cx="118" cy="61" r="8" fill="var(--orange)"/>
     </svg>`;
   }
-  return `<svg viewBox="0 0 320 180" role="img" aria-label="Ilustrim i vinçit kullë">${common}
+  return `<svg viewBox="0 0 320 180" aria-hidden="true">${common}
     <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M114 153V52M138 153V52M114 68L138 86M138 68L114 86M114 103L138 121M138 103L114 121"/>
       <path d="M126 49H286M126 63H286M126 49L158 63L192 49L226 63L260 49L286 63M126 49L48 67M126 63L48 67"/>
@@ -138,13 +138,8 @@ if (english) {
   document.querySelectorAll('[data-en]').forEach((element) => {
     element.textContent = element.dataset.en;
   });
-  document.querySelectorAll('[data-en-hide]').forEach((element) => {
-    element.hidden = true;
-  });
-  const salesPage = '/cranes-for-sale-albania.html';
-  const englishSections = { '#vincat': '#crane-types', '#kerko-oferte': '#quote', '#kontakt': '#quote' };
-  document.querySelectorAll('a[href^="index.html"]:not([data-en-hide])').forEach((link) => {
-    link.href = salesPage + (englishSections[link.hash] || '');
+  document.querySelectorAll('a[href^="index.html"]').forEach((link) => {
+    link.href = '/cranes-for-sale-albania.html' + link.hash;
   });
 }
 
