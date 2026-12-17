@@ -79,18 +79,73 @@ function craneDrawing(type, index) {
 }
 
 const params = new URLSearchParams(window.location.search);
-const typeKey = craneFamilies[params.get('tipi')] ? params.get('tipi') : 'kulle';
+const requestedType = params.get('tipi');
+const typeKey = Object.hasOwn(craneFamilies, requestedType) ? requestedType : 'kulle';
 const condition = params.get('gjendja') === 'used' ? 'used' : 'new';
-const family = craneFamilies[typeKey];
+const english = params.get('lang') === 'en';
+const englishFamilies = {
+  kulle: {
+    title: 'Top-slewing tower cranes',
+    eyebrow: 'Tower cranes',
+    description: 'The tower stays fixed while the upper section rotates and the load travels along the horizontal jib.',
+    best: 'larger construction sites and multi-storey projects.',
+  },
+  vetemontues: {
+    title: 'Self-erecting cranes',
+    eyebrow: 'Quick setup',
+    description: 'An integrated mechanical or hydraulic system unfolds and erects the crane, generally without a second crane.',
+    best: 'smaller sites where space is tight or quick setup matters.',
+  },
+  luffing: {
+    title: 'Luffing-jib cranes',
+    eyebrow: 'Luffing jib',
+    description: 'The jib rises and lowers to change the crane’s working radius in tight spaces.',
+    best: 'tall buildings, congested sites and sites with several nearby cranes.',
+  },
+};
+const family = english ? { ...craneFamilies[typeKey], ...englishFamilies[typeKey] } : craneFamilies[typeKey];
 const whatsappNumber = '355682891479';
-const conditionLabel = condition === 'used' ? 'i përdorur' : 'i ri';
-const canonicalUrl = `https://ebc-tech.al/modelet.html?tipi=${typeKey}`;
+const conditionLabel = english
+  ? (condition === 'used' ? 'Used' : 'New')
+  : (condition === 'used' ? 'I përdorur' : 'I ri');
+const canonicalUrl = `https://ebc-tech.al/modelet.html?tipi=${typeKey}${english ? '&lang=en' : ''}`;
 const seoTitle = `${family.title} - EBC Tech`;
-const seoDescription = `${family.title} nga EBC Tech. Shikoni modelet, kapacitetet dhe kërkoni informacion për vinçat e disponueshëm.`;
+const seoDescription = english
+  ? `${family.title} from EBC Tech. Browse models and lifting capacities, and ask about availability in Albania.`
+  : `${family.title} nga EBC Tech. Shikoni modelet, kapacitetet dhe kërkoni informacion për vinçat e disponueshëm.`;
 const seoImage = `https://ebc-tech.al/assets/images/${family.image}`;
 
 function whatsappLink(message) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+const languageSelector = document.querySelector('.language-selector');
+languageSelector.querySelectorAll('a').forEach((link) => {
+  const targetParams = new URLSearchParams({ tipi: typeKey, gjendja: condition });
+  if (link.lang === 'en') targetParams.set('lang', 'en');
+  link.href = `/modelet.html?${targetParams}${window.location.hash}`;
+  link.removeAttribute('aria-current');
+  if (link.lang === (english ? 'en' : 'sq')) link.setAttribute('aria-current', 'true');
+});
+
+if (english) {
+  document.documentElement.lang = 'en';
+  languageSelector.setAttribute('aria-label', 'Language');
+  document.querySelector('.desktop-nav').setAttribute('aria-label', 'Main navigation');
+  document.querySelector('.mobile-menu nav').setAttribute('aria-label', 'Mobile navigation');
+  document.querySelector('.brand').setAttribute('aria-label', 'EBC Tech homepage');
+  document.querySelector('meta[property="og:locale"]').content = 'en_GB';
+  document.querySelectorAll('[data-en]').forEach((element) => {
+    element.textContent = element.dataset.en;
+  });
+  document.querySelectorAll('[data-en-hide]').forEach((element) => {
+    element.hidden = true;
+  });
+  const salesPage = '/cranes-for-sale-albania.html';
+  const englishSections = { '#vincat': '#crane-types', '#kerko-oferte': '#quote', '#kontakt': '#quote' };
+  document.querySelectorAll('a[href^="index.html"]:not([data-en-hide])').forEach((link) => {
+    link.href = salesPage + (englishSections[link.hash] || '');
+  });
 }
 
 document.title = seoTitle;
@@ -103,33 +158,40 @@ document.querySelector('[data-models-eyebrow]').textContent = family.eyebrow;
 document.querySelector('[data-models-title]').textContent = family.title;
 document.querySelector('[data-models-description]').textContent = family.description;
 document.querySelector('[data-models-best]').textContent = family.best;
-document.querySelector('[data-models-state]').textContent = condition === 'used' ? 'Modele të përdorura' : 'Modele të reja';
+document.querySelector('[data-models-state]').textContent = english
+  ? `${conditionLabel} models`
+  : (condition === 'used' ? 'Modele të përdorura' : 'Modele të reja');
 document.querySelector('[data-models-count]').textContent = family.models.length;
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
 
 const modelCards = family.models.map(([name, capacity], index) => {
-  const message = `Përshëndetje EBC Tech, kërkoj më shumë informacion për modelin ${name}, ${family.title}, ${conditionLabel}.`;
+  const message = english
+    ? `Hello EBC Tech, I’d like more information about the ${conditionLabel.toLowerCase()} ${name} crane.`
+    : `Përshëndetje EBC Tech, kërkoj më shumë informacion për modelin ${name}, ${family.title}, ${conditionLabel.toLowerCase()}.`;
+  const modelCapacity = english && capacity === 'Specifikime sipas kërkesës' ? 'Specifications on request' : capacity;
   return `
   <article class="model-card" style="--model-index:${index}">
     <div class="model-card__art model-card__art--${family.illustration}">${craneDrawing(family.illustration, index)}</div>
     <div class="model-card__content">
-      <p>${condition === 'used' ? 'I përdorur' : 'I ri'} · ${family.eyebrow}</p>
+      <p>${conditionLabel} · ${family.eyebrow}</p>
       <h2>${name}</h2>
-      <span>${capacity}</span>
-      <a class="model-card__request" href="${whatsappLink(message)}" target="_blank" rel="noreferrer">Kërko informacion</a>
+      <span>${modelCapacity}</span>
+      <a class="model-card__request" href="${whatsappLink(message)}" target="_blank" rel="noreferrer">${english ? 'Request information' : 'Kërko informacion'}</a>
     </div>
   </article>
   `;
 }).join('');
 
-const generalMessage = `Përshëndetje EBC Tech, po kërkoj një ${family.title.toLowerCase()}, por nuk e gjeta modelin që më nevojitet. A mund të më ndihmoni?`;
+const generalMessage = english
+  ? `Hello EBC Tech, I’m looking for ${family.title.toLowerCase()}. Can you help me find a model?`
+  : `Përshëndetje EBC Tech, po kërkoj një ${family.title.toLowerCase()}, por nuk e gjeta modelin që më nevojitet. A mund të më ndihmoni?`;
 const enquiryCard = `
   <article class="model-enquiry-card" style="--model-index:${family.models.length}">
     <div class="model-enquiry-card__symbol" aria-hidden="true">?</div>
-    <p>Po kërkoni diçka tjetër?</p>
-    <h2>Nuk gjetët modelin që kërkonit?</h2>
-    <span>Na tregoni kapacitetin, lartësinë ose konfigurimin që ju nevojitet.</span>
-    <a href="${whatsappLink(generalMessage)}" target="_blank" rel="noreferrer">Na shkruani në WhatsApp</a>
+    <p>${english ? 'Looking for something else?' : 'Po kërkoni diçka tjetër?'}</p>
+    <h2>${english ? 'Couldn’t find the model you need?' : 'Nuk gjetët modelin që kërkonit?'}</h2>
+    <span>${english ? 'Tell us the capacity, height or configuration you need.' : 'Na tregoni kapacitetin, lartësinë ose konfigurimin që ju nevojitet.'}</span>
+    <a href="${whatsappLink(generalMessage)}" target="_blank" rel="noreferrer">${english ? 'Message us on WhatsApp' : 'Na shkruani në WhatsApp'}</a>
   </article>
 `;
 
