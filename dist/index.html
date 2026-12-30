@@ -252,7 +252,10 @@
                 <p class="crane-type-card__best"><b>Më të përshtatshëm për:</b> kantierë të mëdhenj, pallate dhe ndërtime shumëkatëshe.</p>
                 <div class="crane-type-card__footer">
                   <span data-condition-status>Modele të reja</span>
-                  <a class="button button--dark" data-model-link="kulle" href="modelet.html?tipi=kulle&amp;gjendja=new">Shiko modelet</a>
+                  <div class="crane-type-card__actions">
+                    <a class="button button--dark" data-model-link="kulle" href="modelet.html?tipi=kulle&amp;gjendja=new">Shiko modelet</a>
+                    <a class="button crane-type-card__3d" data-viewer-link href="/vinc-kulle.html">Shiko modelet 3D</a>
+                  </div>
                 </div>
               </div>
             </article>
@@ -269,7 +272,10 @@
                 <p class="crane-type-card__best"><b>Më të përshtatshëm për:</b> projekte më të vogla, hapësira kompakte dhe instalim të shpejtë.</p>
                 <div class="crane-type-card__footer">
                   <span data-condition-status>Modele të reja</span>
-                  <a class="button button--dark" data-model-link="vetemontues" href="modelet.html?tipi=vetemontues&amp;gjendja=new">Shiko modelet</a>
+                  <div class="crane-type-card__actions">
+                    <a class="button button--dark" data-model-link="vetemontues" href="modelet.html?tipi=vetemontues&amp;gjendja=new">Shiko modelet</a>
+                    <a class="button crane-type-card__3d" data-viewer-link href="/vinc-vetemontues.html">Shiko modelet 3D</a>
+                  </div>
                 </div>
               </div>
             </article>
@@ -286,7 +292,10 @@
                 <p class="crane-type-card__best"><b>Më të përshtatshëm për:</b> ndërtime të larta, kantierë të ngushtë dhe zona me disa vinça pranë.</p>
                 <div class="crane-type-card__footer">
                   <span data-condition-status>Modele të reja</span>
-                  <a class="button button--dark" data-model-link="luffing" href="modelet.html?tipi=luffing&amp;gjendja=new">Shiko modelet</a>
+                  <div class="crane-type-card__actions">
+                    <a class="button button--dark" data-model-link="luffing" href="modelet.html?tipi=luffing&amp;gjendja=new">Shiko modelet</a>
+                    <a class="button crane-type-card__3d" data-viewer-link href="/vinc-luffing.html">Shiko modelet 3D</a>
+                  </div>
                 </div>
               </div>
             </article>
@@ -359,7 +368,7 @@
               <span>Marka dhe modeli</span><span>Viti i prodhimit</span><span>Gjendja dhe vendndodhja</span>
             </div>
           </div>
-          <form class="industrial-form reveal" data-mail-form data-form-type="Ofertë për shitje vinçi">
+          <form method="post" class="industrial-form reveal" data-mail-form data-form-type="Ofertë për shitje vinçi">
             <div class="field-row">
               <label><span>Emri / Kompania *</span><input type="text" name="emri" required /></label>
               <label><span>Telefoni *</span><input type="tel" name="telefoni" required /></label>
@@ -370,7 +379,7 @@
             </div>
             <label><span>Përshkrimi i vinçit *</span><textarea name="pershkrimi" rows="4" required></textarea></label>
             <div class="form-footer">
-              <p>Duke dërguar kërkesën, pranoni të kontaktoheni nga EBC Tech.</p>
+              <p>Do t’ju hapet aplikacioni i emailit. Dërgojeni mesazhin aty që EBC Tech t’ju përgjigjet.</p>
               <button class="button button--dark" type="submit">Dërgo të dhënat</button>
             </div>
             <p class="form-status" aria-live="polite"></p>
@@ -427,7 +436,7 @@
               <div class="contact-link"><span>Adresë</span><strong>Rruga e Kaçanikut 21, Univers City,<br />Pallati Nr. 1, Tiranë, Shqipëri</strong></div>
               <a class="button button--orange" href="https://wa.me/355682891479" target="_blank" rel="noreferrer">Na shkruani në WhatsApp</a>
             </div>
-            <form class="industrial-form industrial-form--dark reveal" id="kerko-oferte" data-mail-form data-form-type="Kërkesë për ofertë">
+            <form method="post" class="industrial-form industrial-form--dark reveal" id="kerko-oferte" data-mail-form data-form-type="Kërkesë për ofertë">
               <div class="field-row">
                 <label><span>Emri *</span><input type="text" name="emri" required /></label>
                 <label><span>Telefoni *</span><input type="tel" name="telefoni" required /></label>
@@ -441,7 +450,7 @@
                 </select>
               </label>
               <label><span>Mesazhi *</span><textarea name="mesazhi" rows="4" required></textarea></label>
-              <div class="form-footer"><p>Do t’ju përgjigjemi nëpërmjet të dhënave të kontaktit.</p><button class="button button--orange" type="submit">Dërgo kërkesën</button></div>
+              <div class="form-footer"><p>Do t’ju hapet aplikacioni i emailit. Dërgojeni mesazhin aty që EBC Tech t’ju përgjigjet.</p><button class="button button--orange" type="submit">Dërgo kërkesën</button></div>
               <p class="form-status" aria-live="polite"></p>
             </form>
           </div>
@@ -469,7 +478,7 @@
       <button class="quote-modal__close" type="button" data-close-quote aria-label="Mbyll">×</button>
       <p class="eyebrow"><span></span>Kërko ofertë</p>
       <h2>Na tregoni çfarë ju duhet.</h2>
-      <form class="industrial-form" data-mail-form data-form-type="Kërkesë për ofertë">
+      <form method="post" class="industrial-form" data-mail-form data-form-type="Kërkesë për ofertë">
         <input type="hidden" name="konteksti" data-quote-context />
         <label><span>Emri / Kompania *</span><input type="text" name="emri" required /></label>
         <div class="field-row">
@@ -477,6 +486,7 @@
           <label><span>Email</span><input type="email" name="email" /></label>
         </div>
         <label><span>Detajet e kërkesës *</span><textarea name="mesazhi" rows="5" required></textarea></label>
+        <p class="email-note">Do t’ju hapet aplikacioni i emailit. Dërgojeni mesazhin aty që EBC Tech t’ju përgjigjet.</p>
         <button class="button button--orange" type="submit">Përgatit kërkesën</button>
         <p class="form-status" aria-live="polite"></p>
       </form>

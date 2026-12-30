@@ -193,6 +193,9 @@ button { color: inherit; }
 .crane-type-card__footer { display: flex; margin-top: 15px; padding-top: 18px; border-top: 1px solid var(--line); align-items: center; justify-content: space-between; gap: 18px; }
 .crane-type-card__footer > span { color: var(--steel); font-size: .6rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
 .crane-type-card__footer .button { min-height: 46px; }
+.crane-type-card__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.crane-type-card__3d { color: var(--petrol); border-color: var(--petrol); }
+.crane-type-card__3d:hover { color: white; background: var(--petrol); }
 .filters { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 0; margin: 70px 0 30px; border: 1px solid var(--line); }
 .filters label { position: relative; padding: 13px 18px 10px; border-right: 1px solid var(--line); }
 .filters label span { display: block; margin-bottom: 2px; color: var(--steel); font-size: .56rem; text-transform: uppercase; letter-spacing: .15em; }
@@ -263,7 +266,7 @@ button { color: inherit; }
 .industrial-form select { appearance: none; background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 5px) 55% / 5px 5px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) 100% 55% / 5px 5px no-repeat; }
 .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
 .form-footer p { max-width: 280px; margin: 0; font-size: .67rem; opacity: .7; }
-.form-status { min-height: 1.2em; margin: 0; font-size: .72rem; }
+.email-note, .form-status { min-height: 1.2em; margin: 0; font-size: .72rem; }
 
 .faq__layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10vw; }
 .faq__intro { max-width: 370px; color: var(--muted); }

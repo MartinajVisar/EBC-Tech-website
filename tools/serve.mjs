@@ -8,6 +8,7 @@ const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -16,11 +17,20 @@ const mime = {
   '.json': 'application/json; charset=utf-8',
 };
 
+// Apply the global Netlify security rules in preview, leaving asset caching to production.
+const headerFile = path.join(root, '_headers');
+const globalHeaders = fs.existsSync(headerFile)
+  ? fs.readFileSync(headerFile, 'utf8').split(/\r?\n\r?\n/)[0].split(/\r?\n/).slice(1)
+  : [];
 http.createServer((request, response) => {
+  for (const line of globalHeaders) {
+    const i = line.indexOf(':');
+    if (i > 0) response.setHeader(line.slice(0, i).trim(), line.slice(i + 1).trim());
+  }
   const pathname = decodeURIComponent(new URL(request.url, `http://${request.headers.host}`).pathname);
   const requested = pathname === '/' ? '/index.html' : pathname;
   const file = path.resolve(root, `.${requested}`);
-  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
     response.end('Not found');
     return;

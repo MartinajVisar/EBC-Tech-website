@@ -109,6 +109,26 @@ document.querySelectorAll('[data-mail-form]').forEach((form) => {
 
 const conditionButtons = [...document.querySelectorAll('[data-condition-value]')];
 const modelLinks = [...document.querySelectorAll('[data-model-link]')];
+const viewerLinks = [...document.querySelectorAll('[data-viewer-link]')];
+// Warm only the selected renderer, without executing it on the homepage.
+if (!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || '')) {
+  viewerLinks.forEach((link) => {
+    let timer;
+    function warmViewer() {
+      const family = new URL(link.href).pathname.match(/^\/vinc-(kulle|vetemontues|luffing)\.html$/)?.[1];
+      if (!family || link.dataset.warmed) return;
+      const hint = document.createElement('link');
+      hint.rel = 'prefetch';
+      hint.as = 'script';
+      hint.href = `/assets/viewers/${family}.js`;
+      document.head.append(hint);
+      link.dataset.warmed = 'true';
+    }
+    link.addEventListener('pointerenter', () => { timer = setTimeout(warmViewer, 120); });
+    link.addEventListener('pointerleave', () => clearTimeout(timer));
+    link.addEventListener('focus', warmViewer);
+  });
+}
 const conditionStatuses = [...document.querySelectorAll('[data-condition-status]')];
 
 function setCatalogueCondition(condition) {
@@ -125,9 +145,15 @@ function setCatalogueCondition(condition) {
     if (english) params.set('lang', 'en');
     link.href = `modelet.html?${params}`;
   });
+  viewerLinks.forEach((link) => {
+    const url = new URL(link.href);
+    url.searchParams.set('gjendja', condition);
+    link.href = url.href;
+  });
 }
 
 conditionButtons.forEach((button) => {
   button.addEventListener('click', () => setCatalogueCondition(button.dataset.conditionValue));
 });
-setCatalogueCondition('new');
+const requestedCondition = new URLSearchParams(window.location.search).get('gjendja');
+setCatalogueCondition(requestedCondition === 'used' ? 'used' : 'new');
